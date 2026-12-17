@@ -229,10 +229,9 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL DE CHAT AZUL OSCURO Y BLANCO (CON VOZ, FOTOS, ESTADO EN LÍNEA Y NO LEÍDOS) ==================== -->
+    <!-- ==================== MODAL DE CHAT AZUL OSCURO Y BLANCO ==================== -->
     <div id="chatModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-0 sm:p-4">
         <div class="bg-white w-full h-full sm:h-[85vh] sm:max-w-4xl sm:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
-            <!-- Barra superior del Chat en azul oscuro -->
             <div class="bg-newbery-navy text-white px-4 py-3 flex items-center justify-between border-b border-sky-400/20 shrink-0">
                 <div class="flex items-center gap-2.5">
                     <div class="w-9 h-9 rounded-full bg-white/10 border border-sky-300/30 flex items-center justify-center">
@@ -253,11 +252,8 @@
                 </button>
             </div>
 
-            <!-- Cuerpo principal dividido: Lista de contactos / Conversación -->
             <div class="flex-1 flex min-h-0 overflow-hidden bg-slate-50">
-                <!-- PANEL IZQUIERDO: AGENDA DE CONTACTOS Y AGENDAR USUARIOS -->
                 <aside id="chatSidebar" class="w-full md:w-80 lg:w-96 bg-white border-r border-slate-200 flex flex-col min-h-0">
-                    <!-- Pestañas: Mis Agendados / Agendar Usuarios -->
                     <div class="p-3 bg-slate-50 border-b border-slate-200 space-y-2.5 shrink-0">
                         <div class="grid grid-cols-2 gap-1.5 bg-slate-200/80 p-1 rounded-xl">
                             <button
@@ -278,7 +274,6 @@
                             </button>
                         </div>
 
-                        <!-- Buscador dentro del chat -->
                         <div class="relative">
                             <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400 text-xs">
                                 <i class="fa-solid fa-magnifying-glass"></i>
@@ -292,16 +287,11 @@
                         </div>
                     </div>
 
-                    <!-- Lista de contactos agendados -->
                     <div id="agendaListContainer" class="flex-1 overflow-y-auto divide-y divide-slate-100 bg-white"></div>
-
-                    <!-- Lista de todos los usuarios existentes para agendar -->
                     <div id="allUsersToAddContainer" class="hidden flex-1 overflow-y-auto divide-y divide-slate-100 bg-white"></div>
                 </aside>
 
-                <!-- PANEL DERECHO: VENTANA DE CONVERSACIÓN AZUL Y BLANCO -->
                 <section id="chatConversationPane" class="hidden md:flex flex-1 flex-col min-h-0 bg-newbery-paper relative">
-                    <!-- Estado cuando no hay chat seleccionado -->
                     <div id="noActiveChatState" class="flex-1 flex flex-col items-center justify-center p-6 text-center bg-slate-50">
                         <div class="w-20 h-20 rounded-full bg-sky-100 text-newbery-navy flex items-center justify-center text-3xl mb-4 shadow-sm border border-sky-200">
                             <i class="fa-regular fa-comments"></i>
@@ -320,7 +310,6 @@
                         </button>
                     </div>
 
-                    <!-- Cabecera del chat activo -->
                     <div id="activeChatHeader" class="hidden bg-white border-b border-slate-200 px-3.5 py-2.5 items-center justify-between gap-2 shrink-0">
                         <div class="flex items-center gap-2.5 min-w-0">
                             <button
@@ -347,14 +336,12 @@
                         </button>
                     </div>
 
-                    <!-- Mensajes del chat activo -->
                     <div
                         id="chatMessagesArea"
                         class="hidden flex-1 overflow-y-auto p-4 space-y-2.5 bg-slate-100/70"
                         style="background-image: radial-gradient(#cbd5e1 0.85px, transparent 0.85px); background-size: 16px 16px;"
                     ></div>
 
-                    <!-- Barra de grabación de voz activa en chat -->
                     <div id="chatVoiceRecordingBar" class="hidden bg-rose-50 border-t border-rose-200 px-4 py-2 items-center justify-between text-xs font-semibold text-rose-700 shrink-0">
                         <div class="flex items-center gap-2">
                             <span class="w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping"></span>
@@ -370,7 +357,6 @@
                         </div>
                     </div>
 
-                    <!-- Barra inferior para escribir, adjuntar foto, grabar voz y enviar mensaje -->
                     <form id="sendChatMessageForm" class="hidden bg-white border-t border-slate-200 p-2.5 sm:p-3 items-center gap-1.5 sm:gap-2 shrink-0">
                         <label
                             for="chatPhotoInput"
@@ -411,6 +397,254 @@
         </div>
     </div>
 
+    <!-- ==================== MODAL DE RADIO ANACONDA (ESCUCHAR / TRANSMITIR EN VIVO) ==================== -->
+    <div id="radioAnacondaModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/80 backdrop-blur-sm p-4 overflow-y-auto">
+        <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
+            <!-- Cabecera -->
+            <div class="bg-gradient-to-r from-newbery-navy via-blue-900 to-newbery-navy text-white px-6 py-4 flex items-center justify-between border-b border-newbery-gold/30">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-newbery-gold/20 border border-newbery-gold flex items-center justify-center text-newbery-gold">
+                        <i class="fa-solid fa-radio text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h3 class="font-serif text-lg sm:text-xl font-black tracking-wide">RADIO ANACONDA</h3>
+                            <span id="radioLivePillHeader" class="hidden items-center gap-1 px-2 py-0.5 rounded-full bg-rose-600 text-white text-[10px] font-black uppercase animate-pulse">
+                                <span class="w-1.5 h-1.5 rounded-full bg-white"></span> EN VIVO
+                            </span>
+                        </div>
+                        <p class="text-[11px] text-sky-200">La radio en vivo de la comunidad escolar</p>
+                    </div>
+                </div>
+                <button
+                    id="closeRadioModalBtn"
+                    type="button"
+                    aria-label="Cerrar Radio Anaconda"
+                    class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition"
+                >
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Pestañas Escuchar / Transmitir -->
+            <div class="px-6 pt-4 bg-slate-50 border-b border-slate-200">
+                <div class="grid grid-cols-2 gap-2 bg-slate-200/80 p-1 rounded-2xl mb-4">
+                    <button
+                        type="button"
+                        id="radioModeListenBtn"
+                        class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-newbery-navy text-white shadow transition flex items-center justify-center gap-2"
+                    >
+                        <i class="fa-solid fa-headphones"></i>
+                        <span>Escuchar</span>
+                    </button>
+                    <button
+                        type="button"
+                        id="radioModeBroadcastBtn"
+                        class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:text-newbery-navy transition flex items-center justify-center gap-2"
+                    >
+                        <i class="fa-solid fa-microphone-lines"></i>
+                        <span>Transmitir</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- VISTA 1: ESCUCHAR RADIO ANACONDA -->
+            <div id="radioListenPane" class="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+                <!-- Reproductor principal -->
+                <div class="bg-slate-900 text-white rounded-3xl p-5 border border-slate-700 shadow-inner relative overflow-hidden">
+                    <div class="flex items-center justify-between gap-3 mb-4">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <div id="radioSpeakerAvatar" class="w-12 h-12 rounded-2xl bg-newbery-gold/20 border border-newbery-gold/60 flex items-center justify-center text-newbery-gold text-xl shrink-0">
+                                <i class="fa-solid fa-tower-broadcast"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <span id="radioOnAirBadge" class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 mb-1">
+                                    <span class="w-2 h-2 rounded-full bg-slate-500"></span> Fuera del aire
+                                </span>
+                                <h4 id="radioCurrentShowTitle" class="font-bold text-base sm:text-lg text-white truncate">
+                                    Sin transmisión activa ahora
+                                </h4>
+                                <p id="radioCurrentHostName" class="text-xs text-sky-300 truncate">
+                                    Revisá la grilla de horarios o reservá tu turno para transmitir
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ecualizador visual -->
+                    <div id="radioEqualizerBars" class="flex items-end justify-center gap-1.5 h-10 mb-4 opacity-40">
+                        <span class="w-1.5 h-3 bg-newbery-gold rounded-full transition-all duration-150"></span>
+                        <span class="w-1.5 h-6 bg-sky-400 rounded-full transition-all duration-150"></span>
+                        <span class="w-1.5 h-9 bg-newbery-gold rounded-full transition-all duration-150"></span>
+                        <span class="w-1.5 h-5 bg-sky-400 rounded-full transition-all duration-150"></span>
+                        <span class="w-1.5 h-8 bg-newbery-gold rounded-full transition-all duration-150"></span>
+                        <span class="w-1.5 h-4 bg-sky-400 rounded-full transition-all duration-150"></span>
+                        <span class="w-1.5 h-7 bg-newbery-gold rounded-full transition-all duration-150"></span>
+                        <span class="w-1.5 h-3 bg-sky-400 rounded-full transition-all duration-150"></span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3">
+                        <button
+                            type="button"
+                            id="toggleTuneInRadioBtn"
+                            class="flex-1 py-3 px-4 rounded-2xl bg-newbery-gold hover:bg-yellow-400 text-newbery-navy font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2"
+                        >
+                            <i id="tuneInRadioIcon" class="fa-solid fa-play"></i>
+                            <span id="tuneInRadioLabel">Sintonizar RADIO ANACONDA</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Grilla de horarios reservados -->
+                <div>
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                            <i class="fa-solid fa-calendar-days text-newbery-blue mr-1"></i>Horarios programados en vivo
+                        </h4>
+                        <span id="radioSchedulesCount" class="text-[11px] font-semibold text-slate-400">0 turnos</span>
+                    </div>
+                    <div id="radioSchedulesListListen" class="space-y-2 max-h-52 overflow-y-auto">
+                        <div class="p-4 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">
+                            Todavía no hay horarios reservados. ¡Sé el primero en transmitir!
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA 2: TRANSMITIR EN VIVO (SELECCIÓN DE HORARIO + CABINA EN VIVO) -->
+            <div id="radioBroadcastPane" class="hidden p-6 space-y-5 max-h-[75vh] overflow-y-auto">
+                <!-- Cabina de transmisión activa si el usuario está al aire -->
+                <div id="activeBroadcasterStudio" class="hidden bg-rose-950 text-white rounded-3xl p-5 border-2 border-rose-500 shadow-lg space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-black uppercase animate-pulse">
+                            <span class="w-2 h-2 rounded-full bg-white"></span> ESTÁS TRANSMITIENDO EN VIVO
+                        </span>
+                        <span id="liveBroadcastTimer" class="font-mono text-sm font-bold text-rose-200">00:00</span>
+                    </div>
+                    <div>
+                        <h4 id="studioProgramName" class="font-bold text-base text-white">Tu programa en vivo</h4>
+                        <p class="text-xs text-rose-200">Tu micrófono está enviando audio en directo a los oyentes de RADIO ANACONDA.</p>
+                    </div>
+                    <button
+                        type="button"
+                        id="stopLiveBroadcastBtn"
+                        class="w-full py-2.5 px-4 rounded-2xl bg-white hover:bg-rose-100 text-rose-700 font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow"
+                    >
+                        <i class="fa-solid fa-stop"></i>
+                        <span>Finalizar transmisión en vivo</span>
+                    </button>
+                </div>
+
+                <!-- Formulario para seleccionar horario de transmisión -->
+                <form id="radioScheduleForm" class="space-y-4">
+                    <div>
+                        <label for="radioProgramTitleInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                            Nombre de tu programa o tema <span class="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="radioProgramTitleInput"
+                            required
+                            maxlength="60"
+                            placeholder="Ej: Noticias del Recreo, Música y Deportes"
+                            class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-newbery-blue"
+                        >
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="radioDateInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                Día de transmisión <span class="text-red-500">*</span>
+                            </label>
+                            <input
+                                type="date"
+                                id="radioDateInput"
+                                required
+                                class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-newbery-blue"
+                            >
+                        </div>
+
+                        <div>
+                            <label for="radioTimeSlotInput" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
+                                Horario (turno de 30 min) <span class="text-red-500">*</span>
+                            </label>
+                            <select
+                                id="radioTimeSlotInput"
+                                required
+                                class="w-full px-4 py-3 bg-slate-50 border border-slate-300 rounded-2xl text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-newbery-blue"
+                            >
+                                <option value="">Elegí un horario...</option>
+                                <option value="08:00">08:00 hs</option>
+                                <option value="08:30">08:30 hs</option>
+                                <option value="09:00">09:00 hs</option>
+                                <option value="09:30">09:30 hs</option>
+                                <option value="10:00">10:00 hs</option>
+                                <option value="10:30">10:30 hs</option>
+                                <option value="11:00">11:00 hs</option>
+                                <option value="11:30">11:30 hs</option>
+                                <option value="12:00">12:00 hs</option>
+                                <option value="12:30">12:30 hs</option>
+                                <option value="13:00">13:00 hs</option>
+                                <option value="13:30">13:30 hs</option>
+                                <option value="14:00">14:00 hs</option>
+                                <option value="14:30">14:30 hs</option>
+                                <option value="15:00">15:00 hs</option>
+                                <option value="15:30">15:30 hs</option>
+                                <option value="16:00">16:00 hs</option>
+                                <option value="16:30">16:30 hs</option>
+                                <option value="17:00">17:00 hs</option>
+                                <option value="17:30">17:30 hs</option>
+                                <option value="18:00">18:00 hs</option>
+                                <option value="18:30">18:30 hs</option>
+                                <option value="19:00">19:00 hs</option>
+                                <option value="19:30">19:30 hs</option>
+                                <option value="20:00">20:00 hs</option>
+                                <option value="20:30">20:30 hs</option>
+                                <option value="21:00">21:00 hs</option>
+                                <option value="21:30">21:30 hs</option>
+                                <option value="22:00">22:00 hs</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- CARTEL DE HORARIO OCUPADO: "SELECCIONA HOTRA HORA" -->
+                    <div id="radioSlotTakenWarning" class="hidden items-center gap-2.5 bg-rose-600 text-white px-4 py-3 rounded-2xl text-xs sm:text-sm font-black tracking-wide shadow-md animate-bounce">
+                        <i class="fa-solid fa-triangle-exclamation text-newbery-gold text-base"></i>
+                        <span>SELECCIONA HOTRA HORA</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                        <button
+                            type="submit"
+                            id="reserveRadioSlotBtn"
+                            class="py-3 px-4 bg-newbery-navy hover:bg-blue-900 text-white font-bold rounded-2xl shadow text-xs sm:text-sm transition flex items-center justify-center gap-2"
+                        >
+                            <i class="fa-solid fa-calendar-check text-newbery-gold"></i>
+                            <span>Reservar horario</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            id="startInstantLiveBtn"
+                            class="py-3 px-4 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-2xl shadow text-xs sm:text-sm transition flex items-center justify-center gap-2"
+                        >
+                            <i class="fa-solid fa-tower-broadcast"></i>
+                            <span>Transmitir ahora</span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Mis turnos reservados / Grilla para iniciar transmisión -->
+                <div class="pt-3 border-t border-slate-200">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                        <i class="fa-solid fa-clock text-newbery-blue mr-1"></i>Horarios ya ocupados y tus turnos
+                    </h4>
+                    <div id="radioSchedulesListBroadcast" class="space-y-2 max-h-48 overflow-y-auto"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== MODAL DE "TÚ": TEMAS, OPTIMIZAR CANAL Y DATA DEL CANAL ==================== -->
     <div id="tuChannelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4 overflow-y-auto">
         <div class="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto">
@@ -436,7 +670,6 @@
             </div>
 
             <div class="p-6 space-y-5 max-h-[82vh] overflow-y-auto">
-                <!-- Data del canal -->
                 <div>
                     <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
                         <i class="fa-solid fa-chart-simple text-newbery-blue mr-1"></i>Data del canal
@@ -461,7 +694,6 @@
                     </div>
                 </div>
 
-                <!-- Cambiar temas -->
                 <div>
                     <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
                         <i class="fa-solid fa-palette text-newbery-blue mr-1"></i>Cambiar temas
@@ -486,7 +718,6 @@
                     </div>
                 </div>
 
-                <!-- Optimizar tu canal -->
                 <form id="optimizeChannelForm" class="space-y-3 pt-2 border-t border-slate-100">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">
                         <i class="fa-solid fa-sliders text-newbery-blue mr-1"></i>Optimizar tu canal
@@ -623,7 +854,7 @@
         </div>
     </div>
 
-    <!-- ==================== MODAL DE CONFIRMACIÓN PERSONALIZADO (SIN alert/confirm NATIVO) ==================== -->
+    <!-- ==================== MODAL DE CONFIRMACIÓN PERSONALIZADO ==================== -->
     <div id="confirmActionModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4">
         <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl border border-slate-200 p-6 text-center">
             <div id="confirmModalIconBox" class="w-12 h-12 mx-auto mb-3 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl">
@@ -657,7 +888,7 @@
         </div>
     </header>
 
-    <!-- ==================== MURO SOCIAL: CATEGORÍAS, PUBLICACIONES, GUARDADOS Y COMPARTIR ==================== -->
+    <!-- ==================== MURO SOCIAL ==================== -->
     <main class="flex-1 max-w-4xl w-full mx-auto px-4 pt-6 pb-28">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-300">
             <div class="flex items-center gap-2.5">
@@ -721,7 +952,7 @@
             </div>
         </section>
 
-        <!-- ==================== BUSCADOR DE AUTORES, USUARIOS Y PUBLICACIONES ==================== -->
+        <!-- ==================== BUSCADOR ==================== -->
         <section aria-label="Buscador de ANACONDA" class="bg-white rounded-3xl border border-slate-200 shadow-sm p-3.5 sm:p-4 mb-6 space-y-3">
             <div class="relative">
                 <span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400 pointer-events-none">
@@ -806,7 +1037,6 @@
                 Comunidad escolar: compartí contenido respetuoso y evitá publicar datos personales.
             </p>
 
-            <!-- Resultados coincidentes de Autores / Usuarios / Creadores -->
             <div id="matchingAuthorsBox" class="hidden pt-2.5 border-t border-slate-100">
                 <div class="flex items-center justify-between mb-2">
                     <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">
@@ -817,7 +1047,6 @@
                 <div id="matchingAuthorsList" class="flex flex-wrap gap-2"></div>
             </div>
 
-            <!-- Etiqueta de autor seleccionado -->
             <div id="selectedAuthorBanner" class="hidden items-center justify-between bg-sky-50 border border-sky-200 text-newbery-navy px-3.5 py-2 rounded-2xl text-xs">
                 <span>
                     Mostrando publicaciones de: <strong id="selectedAuthorName">Autor</strong>
@@ -888,9 +1117,43 @@
         <i class="fa-solid fa-plus transition-transform duration-200 group-hover:rotate-90"></i>
     </button>
 
-    <!-- ==================== BARRA INFERIOR: CASITA (MENÚ) Y TÚ ==================== -->
+    <!-- ==================== MENÚ RÁPIDO FLOTANTE DE RADIO ANACONDA ("Escuchar" / "Transmitir") ==================== -->
+    <div id="radioQuickPopover" class="hidden fixed bottom-16 left-1/2 -translate-x-1/2 z-50 w-64 bg-white rounded-3xl shadow-2xl border-2 border-newbery-navy/15 p-3 space-y-2">
+        <div class="flex items-center justify-between px-2 pt-0.5 pb-1 border-b border-slate-100">
+            <span class="text-[11px] font-black uppercase tracking-wider text-newbery-navy flex items-center gap-1.5">
+                <i class="fa-solid fa-radio text-newbery-gold"></i> RADIO ANACONDA
+            </span>
+            <span id="radioPopoverLiveBadge" class="hidden text-[10px] font-black text-rose-600 animate-pulse">● EN VIVO</span>
+        </div>
+
+        <button
+            type="button"
+            id="quickOptionListenBtn"
+            class="w-full py-2.5 px-3.5 rounded-2xl bg-sky-50 hover:bg-sky-100 text-newbery-navy font-bold text-xs sm:text-sm transition flex items-center justify-between"
+        >
+            <span class="flex items-center gap-2">
+                <i class="fa-solid fa-headphones text-newbery-blue"></i>
+                <span>Escuchar</span>
+            </span>
+            <i class="fa-solid fa-chevron-right text-[10px] text-slate-400"></i>
+        </button>
+
+        <button
+            type="button"
+            id="quickOptionBroadcastBtn"
+            class="w-full py-2.5 px-3.5 rounded-2xl bg-newbery-navy hover:bg-blue-900 text-white font-bold text-xs sm:text-sm transition flex items-center justify-between shadow-sm"
+        >
+            <span class="flex items-center gap-2">
+                <i class="fa-solid fa-microphone-lines text-newbery-gold"></i>
+                <span>Transmitir</span>
+            </span>
+            <i class="fa-solid fa-chevron-right text-[10px] text-sky-200"></i>
+        </button>
+    </div>
+
+    <!-- ==================== BARRA INFERIOR: MENÚ, RADIO ANACONDA Y TÚ ==================== -->
     <nav id="bottomNavBar" aria-label="Barra de navegación inferior" class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_18px_rgba(15,41,74,0.08)]">
-        <div class="max-w-md mx-auto px-6 py-2 flex items-center justify-around">
+        <div class="max-w-md mx-auto px-4 py-2 flex items-center justify-around">
             <!-- Casita para el menú -->
             <button
                 type="button"
@@ -900,6 +1163,21 @@
             >
                 <i class="fa-solid fa-house text-lg"></i>
                 <span class="text-[11px]">Menú</span>
+            </button>
+
+            <!-- Radio chiquitita en el centro (al lado de Menú y Tú) -->
+            <button
+                type="button"
+                id="navRadioBtn"
+                class="relative flex flex-col items-center justify-center gap-0.5 px-3.5 py-1.5 rounded-2xl text-newbery-navy hover:bg-amber-50 font-bold transition group"
+                title="RADIO ANACONDA - Escuchar o Transmitir"
+            >
+                <div class="relative w-7 h-7 rounded-xl bg-newbery-navy text-newbery-gold border border-newbery-gold/60 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                    <i class="fa-solid fa-radio text-xs"></i>
+                    <span id="navRadioLiveDot" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white animate-ping"></span>
+                    <span id="navRadioLiveDotSolid" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
+                </div>
+                <span class="text-[10px] font-extrabold tracking-tight">Radio</span>
             </button>
 
             <!-- Botón Tú con avatar o foto de usuario -->
@@ -1128,6 +1406,10 @@
         const usersRef = ref(db, "diario_jorge_newbery/usuarios");
         const reportsRef = ref(db, "diario_jorge_newbery/reportes");
         const chatsRootRef = ref(db, "diario_jorge_newbery/chats");
+        const radioRootRef = ref(db, "diario_jorge_newbery/radio_anaconda");
+        const radioSchedulesRef = ref(db, "diario_jorge_newbery/radio_anaconda/horarios");
+        const radioLiveRef = ref(db, "diario_jorge_newbery/radio_anaconda/en_vivo");
+        const radioStreamChunkRef = ref(db, "diario_jorge_newbery/radio_anaconda/audio_chunk");
         const connectedRef = ref(db, ".info/connected");
 
         // Claves para localStorage
@@ -1143,7 +1425,6 @@
         const STORAGE_CHAT_READ_KEY = "anaconda_chat_last_read";
         const STORAGE_NOTIFS_READ_KEY = "anaconda_notifs_seen_ids";
 
-        // Filtro de moderación escolar (palabras inapropiadas)
         const BLOCKED_WORDS = [
             "boludo", "pelotudo", "idiota", "estupido", "estúpido",
             "imbecil", "imbécil", "forro", "tarado", "mierda",
@@ -1176,6 +1457,47 @@
         const bottomNavAvatarIcon = document.getElementById("bottomNavAvatarIcon");
         const navHomeBtn = document.getElementById("navHomeBtn");
         const navTuBtn = document.getElementById("navTuBtn");
+
+        // ==================== ELEMENTOS DE RADIO ANACONDA ====================
+        const navRadioBtn = document.getElementById("navRadioBtn");
+        const navRadioLiveDot = document.getElementById("navRadioLiveDot");
+        const navRadioLiveDotSolid = document.getElementById("navRadioLiveDotSolid");
+        const radioQuickPopover = document.getElementById("radioQuickPopover");
+        const radioPopoverLiveBadge = document.getElementById("radioPopoverLiveBadge");
+        const quickOptionListenBtn = document.getElementById("quickOptionListenBtn");
+        const quickOptionBroadcastBtn = document.getElementById("quickOptionBroadcastBtn");
+
+        const radioAnacondaModal = document.getElementById("radioAnacondaModal");
+        const closeRadioModalBtn = document.getElementById("closeRadioModalBtn");
+        const radioLivePillHeader = document.getElementById("radioLivePillHeader");
+        const radioModeListenBtn = document.getElementById("radioModeListenBtn");
+        const radioModeBroadcastBtn = document.getElementById("radioModeBroadcastBtn");
+        const radioListenPane = document.getElementById("radioListenPane");
+        const radioBroadcastPane = document.getElementById("radioBroadcastPane");
+
+        const radioOnAirBadge = document.getElementById("radioOnAirBadge");
+        const radioCurrentShowTitle = document.getElementById("radioCurrentShowTitle");
+        const radioCurrentHostName = document.getElementById("radioCurrentHostName");
+        const radioEqualizerBars = document.getElementById("radioEqualizerBars");
+        const toggleTuneInRadioBtn = document.getElementById("toggleTuneInRadioBtn");
+        const tuneInRadioIcon = document.getElementById("tuneInRadioIcon");
+        const tuneInRadioLabel = document.getElementById("tuneInRadioLabel");
+        const radioSchedulesCount = document.getElementById("radioSchedulesCount");
+        const radioSchedulesListListen = document.getElementById("radioSchedulesListListen");
+        const radioSchedulesListBroadcast = document.getElementById("radioSchedulesListBroadcast");
+
+        const radioScheduleForm = document.getElementById("radioScheduleForm");
+        const radioProgramTitleInput = document.getElementById("radioProgramTitleInput");
+        const radioDateInput = document.getElementById("radioDateInput");
+        const radioTimeSlotInput = document.getElementById("radioTimeSlotInput");
+        const radioSlotTakenWarning = document.getElementById("radioSlotTakenWarning");
+        const reserveRadioSlotBtn = document.getElementById("reserveRadioSlotBtn");
+        const startInstantLiveBtn = document.getElementById("startInstantLiveBtn");
+
+        const activeBroadcasterStudio = document.getElementById("activeBroadcasterStudio");
+        const liveBroadcastTimer = document.getElementById("liveBroadcastTimer");
+        const studioProgramName = document.getElementById("studioProgramName");
+        const stopLiveBroadcastBtn = document.getElementById("stopLiveBroadcastBtn");
 
         // Notificaciones en barra superior
         const openNotificationsBtn = document.getElementById("openNotificationsBtn");
@@ -1327,11 +1649,452 @@
         let onlySavedFilter = false;
         let currentTheme = localStorage.getItem(STORAGE_THEME_KEY) || "classic";
 
+        // Estado de RADIO ANACONDA
+        let radioSchedulesMap = new Map();
+        let currentLiveBroadcast = null;
+        let isListeningRadio = false;
+        let isBroadcastingRadio = false;
+        let radioBroadcasterRecorder = null;
+        let radioBroadcasterStream = null;
+        let radioBroadcasterInterval = null;
+        let radioBroadcasterSeconds = 0;
+        let radioEqualizerInterval = null;
+        let lastPlayedChunkId = "";
+
         // Estado de notificaciones y chat no leído
         let unreadChatByPeer = new Map();
         let allChatsSnapshotData = null;
         let liveNotifications = [];
         let pendingConfirmCallback = null;
+
+        // ==================== LÓGICA COMPLETA DE RADIO ANACONDA ====================
+        function getTodayISODate() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, "0");
+            const d = String(now.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        function getSlotStorageKey(dateStr, timeStr) {
+            return `${dateStr}_${timeStr.replace(":", "-")}`;
+        }
+
+        function checkRadioSlotCollision() {
+            const dateVal = radioDateInput.value;
+            const timeVal = radioTimeSlotInput.value;
+            if (!dateVal || !timeVal) {
+                radioSlotTakenWarning.classList.add("hidden");
+                radioSlotTakenWarning.classList.remove("flex");
+                return false;
+            }
+            const slotKey = getSlotStorageKey(dateVal, timeVal);
+            const isOccupied = radioSchedulesMap.has(slotKey);
+            if (isOccupied) {
+                radioSlotTakenWarning.classList.remove("hidden");
+                radioSlotTakenWarning.classList.add("flex");
+            } else {
+                radioSlotTakenWarning.classList.add("hidden");
+                radioSlotTakenWarning.classList.remove("flex");
+            }
+            return isOccupied;
+        }
+
+        radioDateInput.addEventListener("change", checkRadioSlotCollision);
+        radioTimeSlotInput.addEventListener("change", checkRadioSlotCollision);
+
+        function setRadioModalMode(mode) {
+            if (mode === "broadcast") {
+                radioModeBroadcastBtn.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-newbery-navy text-white shadow transition flex items-center justify-center gap-2";
+                radioModeListenBtn.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:text-newbery-navy transition flex items-center justify-center gap-2";
+                radioBroadcastPane.classList.remove("hidden");
+                radioListenPane.classList.add("hidden");
+                if (!radioDateInput.value) {
+                    radioDateInput.value = getTodayISODate();
+                }
+                checkRadioSlotCollision();
+            } else {
+                radioModeListenBtn.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold bg-newbery-navy text-white shadow transition flex items-center justify-center gap-2";
+                radioModeBroadcastBtn.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:text-newbery-navy transition flex items-center justify-center gap-2";
+                radioListenPane.classList.remove("hidden");
+                radioBroadcastPane.classList.add("hidden");
+            }
+        }
+
+        function openRadioModal(mode = "listen") {
+            radioQuickPopover.classList.add("hidden");
+            if (!getCurrentUser()) {
+                openAuthModal("");
+                showToast("Ingresá con tu cuenta para usar RADIO ANACONDA", true);
+                return;
+            }
+            setRadioModalMode(mode);
+            radioAnacondaModal.classList.remove("hidden");
+            radioAnacondaModal.classList.add("flex");
+        }
+
+        function closeRadioModal() {
+            radioAnacondaModal.classList.add("hidden");
+            radioAnacondaModal.classList.remove("flex");
+        }
+
+        navRadioBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            radioQuickPopover.classList.toggle("hidden");
+        });
+
+        quickOptionListenBtn.addEventListener("click", () => openRadioModal("listen"));
+        quickOptionBroadcastBtn.addEventListener("click", () => openRadioModal("broadcast"));
+        radioModeListenBtn.addEventListener("click", () => setRadioModalMode("listen"));
+        radioModeBroadcastBtn.addEventListener("click", () => setRadioModalMode("broadcast"));
+        closeRadioModalBtn.addEventListener("click", closeRadioModal);
+
+        radioAnacondaModal.addEventListener("click", (e) => {
+            if (e.target === radioAnacondaModal) closeRadioModal();
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!radioQuickPopover.classList.contains("hidden") && !radioQuickPopover.contains(e.target) && !navRadioBtn.contains(e.target)) {
+                radioQuickPopover.classList.add("hidden");
+            }
+        });
+
+        // Reservar horario en RADIO ANACONDA
+        radioScheduleForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const currentUser = getCurrentUser();
+            if (!currentUser) {
+                openAuthModal("");
+                return;
+            }
+
+            const programa = radioProgramTitleInput.value.trim();
+            const fecha = radioDateInput.value;
+            const hora = radioTimeSlotInput.value;
+
+            if (!programa || !fecha || !hora) {
+                showToast("Completá el nombre del programa, día y horario", true);
+                return;
+            }
+
+            if (containsInappropriateLanguage(programa)) {
+                showToast("Elegí un nombre respetuoso para tu programa de radio", true);
+                return;
+            }
+
+            // Verificar si el horario ya está ocupado -> mostrar "SELECCIONA HOTRA HORA"
+            if (checkRadioSlotCollision()) {
+                showToast("SELECCIONA HOTRA HORA", true);
+                return;
+            }
+
+            const slotKey = getSlotStorageKey(fecha, hora);
+            const slotRef = ref(db, `diario_jorge_newbery/radio_anaconda/horarios/${slotKey}`);
+
+            try {
+                const snap = await get(slotRef);
+                if (snap.exists()) {
+                    radioSlotTakenWarning.classList.remove("hidden");
+                    radioSlotTakenWarning.classList.add("flex");
+                    showToast("SELECCIONA HOTRA HORA", true);
+                    return;
+                }
+
+                await set(slotRef, {
+                    slotKey,
+                    fecha,
+                    hora,
+                    programa,
+                    locutor: currentUser,
+                    locutorKey: sanitizeUserKey(currentUser),
+                    creadoEn: serverTimestamp()
+                });
+
+                radioProgramTitleInput.value = "";
+                radioTimeSlotInput.value = "";
+                radioSlotTakenWarning.classList.add("hidden");
+                radioSlotTakenWarning.classList.remove("flex");
+                showToast(`¡Turno reservado en RADIO ANACONDA para el ${fecha} a las ${hora} hs!`);
+            } catch (err) {
+                console.error("Error reservando turno en radio:", err);
+                showToast("No se pudo reservar el horario en la radio", true);
+            }
+        });
+
+        window.cancelRadioSlot = function(slotKey) {
+            askConfirmation({
+                title: "Cancelar turno de radio",
+                text: "¿Querés liberar este horario de RADIO ANACONDA?",
+                acceptLabel: "Liberar horario",
+                onConfirm: async () => {
+                    try {
+                        await remove(ref(db, `diario_jorge_newbery/radio_anaconda/horarios/${slotKey}`));
+                        showToast("Horario liberado");
+                    } catch (err) {
+                        console.error("Error liberando horario:", err);
+                        showToast("No se pudo liberar el horario", true);
+                    }
+                }
+            });
+        };
+
+        // Iniciar transmisión en vivo por micrófono
+        window.startLiveRadioBroadcast = async function(programTitle) {
+            const currentUser = getCurrentUser();
+            if (!currentUser) {
+                openAuthModal("");
+                return;
+            }
+            if (isBroadcastingRadio) return;
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showToast("Tu navegador no permite transmitir audio en vivo", true);
+                return;
+            }
+
+            const title = (programTitle || radioProgramTitleInput.value.trim() || `En vivo con ${currentUser}`).trim();
+            if (containsInappropriateLanguage(title)) {
+                showToast("Elegí un título respetuoso para la transmisión", true);
+                return;
+            }
+
+            try {
+                radioBroadcasterStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                isBroadcastingRadio = true;
+                radioBroadcasterSeconds = 0;
+                liveBroadcastTimer.textContent = "00:00";
+                studioProgramName.textContent = title;
+                activeBroadcasterStudio.classList.remove("hidden");
+
+                await set(radioLiveRef, {
+                    activa: true,
+                    programa: title,
+                    locutor: currentUser,
+                    locutorKey: sanitizeUserKey(currentUser),
+                    iniciadaEn: Date.now()
+                });
+
+                // Enviar fragmentos de audio en vivo cada 2.5 segundos
+                const sendAudioSlice = () => {
+                    if (!isBroadcastingRadio || !radioBroadcasterStream) return;
+                    try {
+                        const chunks = [];
+                        const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+                            ? "audio/webm;codecs=opus"
+                            : "";
+                        const sliceRecorder = mimeType
+                            ? new MediaRecorder(radioBroadcasterStream, { mimeType })
+                            : new MediaRecorder(radioBroadcasterStream);
+
+                        sliceRecorder.ondataavailable = (ev) => {
+                            if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+                        };
+                        sliceRecorder.onstop = async () => {
+                            if (!isBroadcastingRadio || chunks.length === 0) return;
+                            const blob = new Blob(chunks, { type: sliceRecorder.mimeType || "audio/webm" });
+                            const dataUrl = await readFileAsDataURL(blob);
+                            await set(radioStreamChunkRef, {
+                                id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                                audio: dataUrl,
+                                locutorKey: sanitizeUserKey(currentUser),
+                                ts: Date.now()
+                            });
+                        };
+                        sliceRecorder.start();
+                        setTimeout(() => {
+                            if (sliceRecorder.state !== "inactive") sliceRecorder.stop();
+                        }, 2400);
+                    } catch {
+                        // Continuar ciclo si un bloque falla
+                    }
+                };
+
+                sendAudioSlice();
+                radioBroadcasterInterval = setInterval(() => {
+                    radioBroadcasterSeconds += 1;
+                    liveBroadcastTimer.textContent = formatSeconds(radioBroadcasterSeconds);
+                    if (radioBroadcasterSeconds % 3 === 0) {
+                        sendAudioSlice();
+                    }
+                }, 1000);
+
+                showToast("¡Estás al aire en RADIO ANACONDA!");
+            } catch (err) {
+                console.error("Error iniciando transmisión en vivo:", err);
+                showToast("Permití el acceso al micrófono para transmitir en vivo", true);
+            }
+        };
+
+        async function stopLiveRadioBroadcast() {
+            isBroadcastingRadio = false;
+            if (radioBroadcasterInterval) {
+                clearInterval(radioBroadcasterInterval);
+                radioBroadcasterInterval = null;
+            }
+            if (radioBroadcasterStream) {
+                radioBroadcasterStream.getTracks().forEach((t) => t.stop());
+                radioBroadcasterStream = null;
+            }
+            activeBroadcasterStudio.classList.add("hidden");
+            try {
+                await remove(radioLiveRef);
+                await remove(radioStreamChunkRef);
+            } catch (err) {
+                console.error("Error cerrando emisión:", err);
+            }
+            showToast("Transmisión en vivo finalizada");
+        }
+
+        startInstantLiveBtn.addEventListener("click", () => {
+            window.startLiveRadioBroadcast(radioProgramTitleInput.value.trim());
+        });
+        stopLiveBroadcastBtn.addEventListener("click", stopLiveRadioBroadcast);
+
+        // Sintonizar / escuchar RADIO ANACONDA
+        function updateEqualizerAnimation(active) {
+            if (radioEqualizerInterval) {
+                clearInterval(radioEqualizerInterval);
+                radioEqualizerInterval = null;
+            }
+            const bars = radioEqualizerBars.querySelectorAll("span");
+            if (!active) {
+                radioEqualizerBars.classList.add("opacity-40");
+                bars.forEach((b, i) => {
+                    b.style.height = `${12 + (i % 3) * 8}px`;
+                });
+                return;
+            }
+            radioEqualizerBars.classList.remove("opacity-40");
+            radioEqualizerInterval = setInterval(() => {
+                bars.forEach((b) => {
+                    const h = Math.floor(8 + Math.random() * 28);
+                    b.style.height = `${h}px`;
+                });
+            }, 180);
+        }
+
+        toggleTuneInRadioBtn.addEventListener("click", () => {
+            isListeningRadio = !isListeningRadio;
+            if (isListeningRadio) {
+                tuneInRadioIcon.className = "fa-solid fa-pause";
+                tuneInRadioLabel.textContent = "Pausar RADIO ANACONDA";
+                updateEqualizerAnimation(true);
+                showToast("Sintonizando RADIO ANACONDA en vivo");
+            } else {
+                tuneInRadioIcon.className = "fa-solid fa-play";
+                tuneInRadioLabel.textContent = "Sintonizar RADIO ANACONDA";
+                updateEqualizerAnimation(false);
+            }
+        });
+
+        onValue(radioStreamChunkRef, (snap) => {
+            if (!isListeningRadio || isBroadcastingRadio) return;
+            const chunk = snap.val();
+            if (!chunk || !chunk.audio || !chunk.id || chunk.id === lastPlayedChunkId) return;
+            lastPlayedChunkId = chunk.id;
+            const audioObj = new Audio(chunk.audio);
+            audioObj.play().catch(() => {});
+        });
+
+        onValue(radioLiveRef, (snap) => {
+            const data = snap.val();
+            currentLiveBroadcast = data && data.activa ? data : null;
+            const isLive = Boolean(currentLiveBroadcast);
+
+            if (isLive) {
+                navRadioLiveDot.classList.remove("hidden");
+                navRadioLiveDotSolid.classList.remove("hidden");
+                radioPopoverLiveBadge.classList.remove("hidden");
+                radioLivePillHeader.classList.remove("hidden");
+                radioLivePillHeader.classList.add("inline-flex");
+
+                radioOnAirBadge.className = "inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-600 text-white mb-1 animate-pulse";
+                radioOnAirBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-white"></span> EN VIVO AHORA`;
+                radioCurrentShowTitle.textContent = currentLiveBroadcast.programa || "Transmisión en vivo";
+                radioCurrentHostName.textContent = `Conduce: ${currentLiveBroadcast.locutor || "Comunidad ANACONDA"}`;
+            } else {
+                navRadioLiveDot.classList.add("hidden");
+                navRadioLiveDotSolid.classList.add("hidden");
+                radioPopoverLiveBadge.classList.add("hidden");
+                radioLivePillHeader.classList.add("hidden");
+                radioLivePillHeader.classList.remove("inline-flex");
+
+                radioOnAirBadge.className = "inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 mb-1";
+                radioOnAirBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-slate-500"></span> Fuera del aire`;
+                radioCurrentShowTitle.textContent = "Sin transmisión activa ahora";
+                radioCurrentHostName.textContent = "Revisá la grilla de horarios o reservá tu turno para transmitir";
+            }
+        });
+
+        function renderRadioSchedules() {
+            const currentUser = getCurrentUser();
+            const myKey = sanitizeUserKey(currentUser);
+            const items = Array.from(radioSchedulesMap.values()).sort((a, b) => {
+                const keyA = `${a.fecha || ""} ${a.hora || ""}`;
+                const keyB = `${b.fecha || ""} ${b.hora || ""}`;
+                return keyA.localeCompare(keyB);
+            });
+
+            radioSchedulesCount.textContent = `${items.length} ${items.length === 1 ? "turno" : "turnos"}`;
+
+            if (items.length === 0) {
+                const emptyHtml = `
+                    <div class="p-4 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">
+                        Todavía no hay horarios reservados. ¡Elegí una hora para transmitir!
+                    </div>
+                `;
+                radioSchedulesListListen.innerHTML = emptyHtml;
+                radioSchedulesListBroadcast.innerHTML = emptyHtml;
+                return;
+            }
+
+            const renderItem = (item, allowControls) => {
+                const isMine = Boolean(myKey && item.locutorKey === myKey);
+                const encodedProgram = encodeURIComponent(item.programa || "Programa en vivo");
+                return `
+                    <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2.5">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 text-xs font-extrabold text-newbery-navy">
+                                <span class="px-2 py-0.5 rounded-lg bg-sky-100 text-newbery-navy">${escapeHTML(item.fecha)} • ${escapeHTML(item.hora)} hs</span>
+                                ${isMine ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 text-[10px]">Tu turno</span>' : ''}
+                            </div>
+                            <div class="font-bold text-slate-800 text-xs sm:text-sm truncate mt-1">${escapeHTML(item.programa)}</div>
+                            <div class="text-[11px] text-slate-500 truncate">Locutor/a: ${escapeHTML(item.locutor)}</div>
+                        </div>
+                        ${allowControls && isMine ? `
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="startLiveRadioBroadcast(decodeURIComponent('${encodedProgram}'))"
+                                    class="px-2.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold transition">
+                                    Salir al aire
+                                </button>
+                                <button type="button" onclick="cancelRadioSlot('${item.slotKey}')"
+                                    title="Liberar horario"
+                                    class="w-7 h-7 rounded-xl bg-white border border-slate-200 hover:bg-rose-50 text-slate-500 hover:text-rose-600 flex items-center justify-center text-xs transition">
+                                    <i class="fa-solid fa-trash-can"></i>
+                                </button>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            };
+
+            radioSchedulesListListen.innerHTML = items.map((it) => renderItem(it, false)).join("");
+            radioSchedulesListBroadcast.innerHTML = items.map((it) => renderItem(it, true)).join("");
+        }
+
+        onValue(radioSchedulesRef, (snap) => {
+            const data = snap.val();
+            radioSchedulesMap.clear();
+            if (data && typeof data === "object") {
+                Object.entries(data).forEach(([slotKey, val]) => {
+                    if (val && val.fecha && val.hora) {
+                        radioSchedulesMap.set(slotKey, { slotKey, ...val });
+                    }
+                });
+            }
+            checkRadioSlotCollision();
+            renderRadioSchedules();
+        });
 
         // ==================== MODAL DE CONFIRMACIÓN ====================
         function askConfirmation({ title, text, acceptLabel = "Eliminar", onConfirm }) {
@@ -1532,6 +2295,8 @@
         navHomeBtn.addEventListener("click", () => {
             closeChatModal();
             closeTuModal();
+            closeRadioModal();
+            radioQuickPopover.classList.add("hidden");
             onlySavedFilter = false;
             onlySavedBtn.classList.remove("bg-amber-100", "border-amber-300");
             onlySubscribedFilter = false;
@@ -1611,7 +2376,6 @@
         let recordingInterval = null;
         let recordingSeconds = 0;
 
-        // Grabación de voz exclusiva del chat
         let chatMediaRecorder = null;
         let chatAudioChunks = [];
         let chatVoiceInterval = null;
@@ -1693,7 +2457,7 @@
             });
         }
 
-        // ==================== PRESENCIA EN LÍNEA Y ESTADO ESCRIBIENDO ====================
+        // ==================== PRESENCIA EN LÍNEA ====================
         let presenceHeartbeatInterval = null;
         let typingClearTimeout = null;
 
@@ -1711,9 +2475,7 @@
                     payload.escribiendoA = typingToKey;
                 }
                 await update(userNodeRef, payload);
-            } catch {
-                // Ignorar silenciosamente errores de red puntuales en heartbeat
-            }
+            } catch {}
         }
 
         function startPresenceHeartbeat() {
@@ -1805,6 +2567,7 @@
             startPresenceHeartbeat();
             recomputeUnreadChats();
             rebuildNotifications();
+            renderRadioSchedules();
         }
 
         function updateUserUI(name, avatarData = "") {
@@ -1937,7 +2700,7 @@
             openAuthModal(getCurrentUser());
         });
 
-        // ==================== NOTIFICACIONES EN VIVO EN BARRA SUPERIOR ====================
+        // ==================== NOTIFICACIONES EN VIVO ====================
         function getSeenNotificationIds() {
             try {
                 const raw = JSON.parse(localStorage.getItem(STORAGE_NOTIFS_READ_KEY) || "[]");
@@ -1961,7 +2724,6 @@
             const myKey = sanitizeUserKey(currentUser);
             const items = [];
 
-            // 1. Comentarios y reacciones en publicaciones del usuario actual
             allPosts.forEach((post) => {
                 if (sanitizeUserKey(post.autor || "") !== myKey) return;
 
@@ -2000,7 +2762,6 @@
                 }
             });
 
-            // 2. Mensajes directos no leídos
             unreadChatByPeer.forEach((info, peerKey) => {
                 if (info.count > 0) {
                     items.push({
@@ -2083,7 +2844,7 @@
             }
         });
 
-        // ==================== SISTEMA DE CHAT CON VOZ, FOTOS Y NO LEÍDOS ====================
+        // ==================== SISTEMA DE CHAT ====================
         function getChatRoomId(keyA, keyB) {
             return [keyA, keyB].sort().join("__");
         }
@@ -2307,7 +3068,6 @@
             const myKey = sanitizeUserKey(currentUser);
             const query = normalizeText(chatUserSearchInput.value);
 
-            // 1. Renderizar Mis Agendados (combinando agenda guardada + chats con mensajes no leídos)
             const mergedContactsMap = new Map(chatAgendaMap);
             unreadChatByPeer.forEach((info, pKey) => {
                 if (!mergedContactsMap.has(pKey)) {
@@ -2367,7 +3127,6 @@
                 }).join("");
             }
 
-            // 2. Renderizar Todos los Usuarios Existentes para agendar
             const knownUsers = getAllKnownPeople()
                 .filter((u) => u.key !== myKey)
                 .filter((u) => !query || normalizeText(u.name).includes(query));
@@ -2564,7 +3323,6 @@
             setTimeout(() => chatMessageInput.focus(), 80);
         };
 
-        // Indicador "escribiendo..." en el chat
         chatMessageInput.addEventListener("input", () => {
             if (!activeChatPeer) return;
             pingUserPresence(activeChatPeer.key);
@@ -2574,7 +3332,6 @@
             }, 2500);
         });
 
-        // Enviar foto en el chat
         chatPhotoInput.addEventListener("change", async (e) => {
             const file = e.target.files?.[0];
             if (!file || !activeChatPeer) return;
@@ -2589,7 +3346,6 @@
             }
         });
 
-        // Grabar y enviar audio rápido en el chat
         function stopChatVoiceRecording(cancelled = false) {
             chatVoiceCancelled = cancelled;
             if (chatVoiceInterval) {
@@ -2720,7 +3476,7 @@
             renderFeed();
         });
 
-        // ==================== COMENTARIOS Y BORRADO DE COMENTARIOS PROPIOS ====================
+        // ==================== COMENTARIOS ====================
         window.toggleComments = function(postId) {
             const panel = document.getElementById(`comments-${postId}`);
             if (panel) panel.classList.toggle("hidden");
@@ -2894,7 +3650,7 @@
             });
         };
 
-        // ==================== REACCIONES VARIADAS EN TIEMPO REAL ====================
+        // ==================== REACCIONES ====================
         function getUserReactionsMap() {
             try {
                 return JSON.parse(localStorage.getItem(STORAGE_REACTIONS_KEY) || "{}");
@@ -2926,7 +3682,7 @@
             }
         };
 
-        // ==================== GOOGLE Y RECUPERACIÓN DE CUENTA ====================
+        // ==================== GOOGLE Y RECUPERACIÓN ====================
         document.getElementById("googleLoginBtn").addEventListener("click", async () => {
             if (!authConfigured) {
                 showToast("Falta completar la configuración de Firebase Authentication en el archivo", true);
@@ -3102,7 +3858,7 @@
             renderFeed();
         });
 
-        // ==================== CATEGORÍAS Y BUSCADOR EN VIVO ====================
+        // ==================== CATEGORÍAS Y BUSCADOR ====================
         function setCategoryFilter(cat) {
             categoryFilter = cat || "all";
             categoryChipBtns.forEach((btn) => {
@@ -3513,7 +4269,7 @@
             }
         });
 
-        // ==================== SISTEMA DE "ME GUSTA" EN TIEMPO REAL ====================
+        // ==================== SISTEMA DE "ME GUSTA" ====================
         function getLikedPosts() {
             try {
                 return JSON.parse(localStorage.getItem(STORAGE_LIKES_KEY) || "[]");
@@ -3566,7 +4322,7 @@
             return `<div class="${sizeClass} rounded-full bg-newbery-navy/10 text-newbery-navy font-bold flex items-center justify-center shrink-0 uppercase">${safeInitial}</div>`;
         }
 
-        // ==================== RENDERIZADO Y FILTRADO EN TIEMPO REAL ====================
+        // ==================== RENDERIZADO Y FILTRADO ====================
         function renderFeed() {
             if (!hasLoadedPosts) return;
             loadingState.classList.add("hidden");
@@ -3800,7 +4556,6 @@
                         </div>
 
                         <div class="pt-3.5 mt-2 border-t border-slate-100 space-y-2.5">
-                            <!-- Barra de Reacciones Rápidas -->
                             <div class="flex flex-wrap items-center gap-1.5">
                                 <button
                                     type="button"
@@ -3859,7 +4614,6 @@
                                 </button>
                             </div>
 
-                            <!-- Autor + Acciones sociales -->
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div class="flex items-center gap-2 min-w-0">
                                     <button
@@ -4023,7 +4777,6 @@
                 ...post
             }));
 
-            // Ordenar primero fijadas y luego más recientes
             allPosts.sort((a, b) => {
                 const pinA = a.fijada ? 1 : 0;
                 const pinB = b.fijada ? 1 : 0;
